@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mijn TV</title>
+<meta name="claude:search" content="Een startscherm in tv-stijl met tegels die naar streamingdiensten linken. Kies een dienst met tikken, muis of pijltjestoetsen.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#14213d;--bg2:#3b2f63;--tekst:#f6f4ff}
+*{box-sizing:inherit;margin:0}
+html,body{height:100%}
+body{background:var(--bg) linear-gradient(160deg,var(--bg),var(--bg2));color:var(--tekst);font-family:Outfit,system-ui,sans-serif;padding:6vh 5vw;display:flex;flex-direction:column;justify-content:center;gap:5vh}
+header{display:flex;justify-content:space-between;align-items:baseline;max-width:1100px;width:100%;margin:0 auto}
+h1{font-weight:600;font-size:clamp(1.8rem,4vw,3rem)}
+time{font-size:1.4rem;font-variant-numeric:tabular-nums}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:22px;max-width:1100px;width:100%;margin:0 auto}
+a{aspect-ratio:16/10;display:grid;place-items:center;border-radius:18px;background:var(--k);color:#fff;text-decoration:none;font-weight:600;font-size:1.4rem;text-align:center;transition:transform .18s,box-shadow .18s}
+a:hover,a:focus-visible{transform:scale(1.09);box-shadow:0 18px 36px #0008;outline:3px solid #fff}
+@media (min-width:800px){nav{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:reduce){a{transition:none}}
+</style>
+</head>
+<body>
+<header><h1>Mijn TV</h1><time id="klok"></time></header>
+<nav>
+<a href="https://www.netflix.com" target="_blank" rel="noopener" style="--k:#8f2d3f">Netflix</a>
+<a href="https://www.primevideo.com" target="_blank" rel="noopener" style="--k:#1f6f8b">Prime Video</a>
+<a href="https://www.disneyplus.com" target="_blank" rel="noopener" style="--k:#3d4fa8">Disney+</a>
+<a href="https://www.videoland.com" target="_blank" rel="noopener" style="--k:#a8456b">Videoland</a>
+<a href="https://www.youtube.com" target="_blank" rel="noopener" style="--k:#a8432f">YouTube</a>
+<a href="https://www.twitch.tv" target="_blank" rel="noopener" style="--k:#6a4c9c">Twitch</a>
+<a href="https://www.hbomax.com" target="_blank" rel="noopener" style="--k:#2f6b57">HBO Max</a>
+</nav>
+<script>
+const klok=document.getElementById('klok');
+const tik=()=>klok.textContent=new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
+tik();setInterval(tik,10000);
+const t=[...document.querySelectorAll('nav a')];
+addEventListener('keydown',e=>{
+  if(!e.key.startsWith('Arrow'))return;
+  e.preventDefault();
+  let i=t.indexOf(document.activeElement);
+  if(i<0)return t[0].focus();
+  const k=t.filter(a=>a.offsetTop===t[0].offsetTop).length;
+  const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-k,ArrowDown:k}[e.key];
+  if(t[i+d])t[i+d].focus();
+});
+</script>
+</body>
+</html>
